@@ -8,7 +8,7 @@ Fields:
 name | type | notes
 ---|---|---
 category | text | 
-contentid | keyword | 
+contentid | keyword | Identifier pairing a synonym with a category display
 is_exact | boolean | 
 is_negated | boolean | 
 language | keyword | 
@@ -21,7 +21,7 @@ tokencount | integer |
 Fields:
 name | type | notes
 ---|---|---
-contentid | keyword | 
+contentid | keyword | Identifier pairing a synonym with a category display
 name | text | 
 weight | integer | 
 content | text | 
