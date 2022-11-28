@@ -5,6 +5,6 @@ The Best Bets loader is responsible for retrieving documents from the [bestbets-
 ```mermaid
 flowchart LR
 
-   Content[bestbets-content repo] --> Loader[R4R Loader] --> Elasticsearch --> API[R4R API] --> App[R4R React App]
+   Content[bestbets-content repo] --> Loader[Best Bets Loader] --> Elasticsearch --> API[Best Bets API] --> App[Sitewide Search React App]
 
 ```
