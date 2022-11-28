@@ -33,7 +33,7 @@ Each `<synonym />` entry in the `IncludeSynonyms` and `ExcludeSynonyms` lists ha
 
 The `GithubBestbetsSource::getRecords` method returns these documents as an array of `Object` with the structure
 
-```JSON
+```
 {
     categoryID: CategoryId,           // /CategoryId
     categoryName: CategoryName,       // /CategoryName
@@ -49,7 +49,7 @@ The `GithubBestbetsSource::getRecords` method returns these documents as an arra
 
 The `synonym` Objects in `IncludeSynonyms` and `ExcludeSynonyms` have the structure:
 
-```JSON
+```
 {
     name: "some string",     // Value of the synonym element
     isExactMatch: boolean    // Value of the synonym element's IsExactMatch attribute
