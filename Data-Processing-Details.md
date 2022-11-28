@@ -47,7 +47,7 @@ The `GithubBestbetsSource::getRecords` method returns these documents as an arra
 }
 ```
 
-The `synonym` Objects in `IncludeSynonyms` and `ExcludeSynonyms` have the structure:
+The `synonym` objects in `IncludeSynonyms` and `ExcludeSynonyms` have the structure:
 
 ```
 {
