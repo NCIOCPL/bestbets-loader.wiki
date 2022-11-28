@@ -30,3 +30,29 @@ Each `<synonym />` entry in the `IncludeSynonyms` and `ExcludeSynonyms` lists ha
 ```xml
 <synonym IsExactMatch="true"><![CDATA[ word or phrase ]]></synonym>
 ```
+
+The `GithubBestbetsSource::getRecords` method returns these documents as an array of `Object` with the structure
+
+```JSON
+{
+    categoryID: CategoryId,           // /CategoryId
+    categoryName: CategoryName,       // /CategoryName
+    categoryWeight: CategoryWeight,   // /CategoryWeight (integer)
+    isExactMatch: IsExactMatch,       // /IsExactMatch (boolean)
+    language: Language,               // /Language
+    display: Display,                 // /Display (boolean)
+    includeSynonyms: IncludeSynonyms, // /IncludeSynonyms (array of synonym objects)
+    excludeSynonyms: ExcludeSynonyms  // /ExcludeSynonyms (array of synonym objects)
+    categoryDisplay: CategoryDisplay  // /CategoryDisplay
+}
+```
+
+The `synonym` Objects in `IncludeSynonyms` and `ExcludeSynonyms` have the structure:
+
+```JSON
+{
+    name: "some string",     // Value of the synonym element
+    isExactMatch: boolean    // Value of the synonym element's IsExactMatch attribute
+}
+```
+
