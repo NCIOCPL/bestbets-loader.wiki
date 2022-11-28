@@ -11,7 +11,7 @@ category | text |
 contentid | keyword | Identifier pairing a synonym with a category display
 is_exact | boolean | 
 is_negated | boolean | 
-language | keyword | 
+language | keyword | The synonym's language
 synonym | text | 
 tokencount | integer | 
 
