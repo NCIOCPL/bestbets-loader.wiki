@@ -1,0 +1,32 @@
+`GithubBestbetsSource` retrieves a collection of `BestBetsCategory` documents from the [content repository](https://github.com/NCIOCPL/bestbets-content).
+
+Each of these documents has the structure:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<cde:BestBetsCategory xsi:schemaLocation="http://www.example.org/CDESchema CDESchema.xsd"
+    xmlns:cde="http://www.example.org/CDESchema"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <CategoryId><!-- ID (integer) --></CategoryId>
+    <CategoryName><![CDATA[What Is a Tumor?]]></CategoryName>
+    <CategoryWeight>11</CategoryWeight>
+    <IsExactMatch>true</IsExactMatch>
+    <Language>en</Language>
+    <Display>true</Display>
+    <IncludeSynonyms>
+       <!-- List of <synonym /> entries to potentially match -->
+    </IncludeSynonyms>
+    <ExcludeSynonyms>
+       <!-- List of <synonym /> entries to explicitly never match -->
+    </ExcludeSynonyms>
+    <CategoryDisplay>
+        <![CDATA[HTML Snippet describing the category]]>
+    </CategoryDisplay>
+</cde:BestBetsCategory>	
+```
+
+Each `<synonym />` entry in the `IncludeSynonyms` and `ExcludeSynonyms` lists has the structure
+ 
+```xml
+<synonym IsExactMatch="true"><![CDATA[ word or phrase ]]></synonym>
+```
