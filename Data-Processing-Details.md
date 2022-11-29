@@ -80,7 +80,7 @@ synonym    | string  | For the category record, the value from input's `category
 language   | string  | From the input's language field.
 isNegated  | boolean | `true` for synonyms from the input object's `excludeSynonyms` array, `false` otherwise.
 isExact    | boolean | For the category record, the value from the category `isExactMatch` field. For a synonym, the value of the synonym's `isExactMatch` field.
-tokenCount | integer | The number of tokens in the synonym field (calculated via Elasticsearch).
+tokenCount | integer | The number of tokens in the current record's `synonym` field (calculated via Elasticsearch).
 categoryDisplay | string | The value of the category's categoryDisplay field.  **ONLY PRESENT FOR THE CATEGORY RECORD.**
 
 
