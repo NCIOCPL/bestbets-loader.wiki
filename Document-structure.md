@@ -10,7 +10,7 @@ name | type | notes
 category | text | 
 contentid | keyword | Identifier pairing a synonym with a category display
 is_exact | boolean | 
-is_negated | boolean | 
+is_negated | boolean | If true, this is a synonym to include in lookups. If false, the synonym is explicitly excluded.
 language | keyword | The synonym's language
 synonym | text | 
 tokencount | integer | 
