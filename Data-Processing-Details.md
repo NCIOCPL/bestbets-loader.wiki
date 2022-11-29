@@ -8,7 +8,7 @@ Each of these documents has the structure:
     xmlns:cde="http://www.example.org/CDESchema"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <CategoryId><!-- ID (integer) --></CategoryId>
-    <CategoryName><![CDATA[What Is a Tumor?]]></CategoryName>
+    <CategoryName><![CDATA[ Category name -- essentially, a title. ]]></CategoryName>
     <CategoryWeight>11</CategoryWeight>
     <IsExactMatch>true</IsExactMatch>
     <Language>en</Language>
