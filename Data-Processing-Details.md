@@ -1,3 +1,5 @@
+## GithubBestbetsSource
+
 `GithubBestbetsSource` retrieves a collection of `BestBetsCategory` documents from the [content repository](https://github.com/NCIOCPL/bestbets-content).
 
 Each of these documents has the structure:
@@ -56,3 +58,8 @@ The `synonym` objects in `IncludeSynonyms` and `ExcludeSynonyms` have the struct
 }
 ```
 
+## CategoryToMatchTransformer
+
+
+
+## ElasticBestbetsLoader
