@@ -1,6 +1,6 @@
 ## GithubBestbetsSource
 
-`GithubBestbetsSource` retrieves a collection of `BestBetsCategory` documents from the [content repository](https://github.com/NCIOCPL/bestbets-content).
+The `GithubBestbetsSource::getRecords` method retrieves a collection of `BestBetsCategory` documents from the [content repository](https://github.com/NCIOCPL/bestbets-content).
 
 Each of these documents has the structure:
 
@@ -60,6 +60,7 @@ The `synonym` objects in `IncludeSynonyms` and `ExcludeSynonyms` have the struct
 
 ## CategoryToMatchTransformer
 
+The pipeline processor splits the return from `GithubBestbetsSource::getRecords` into individual records and passes them to `CategoryToMatchTransformer::transform`.
 
 
 ## ElasticBestbetsLoader
