@@ -62,5 +62,27 @@ The `synonym` objects in `IncludeSynonyms` and `ExcludeSynonyms` have the struct
 
 The pipeline processor splits the return from `GithubBestbetsSource::getRecords` into individual records and passes them to `CategoryToMatchTransformer::transform`.
 
+The `transform` method returns an array of objects, in this order:
+
+1. A "Category" record.
+1. One "synonym" record for each item in the input object's `includeSynonyms` array.
+1. One "synonym" record for each item in the input object's `excludeSynonyms` array.
+
+All records in the array have almost the same structure. The category record has an additional `categoryDisplay` field.
+
+field name | type | Notes
+:--|---|:--
+isCategory | boolean | `true` for the category record, `false` otherwise
+category   | string  | Category name, from the input's categoryName field.
+weight     | integer | From the input's categoryWeight field.
+contentID  | integer | From the input's categoryID field.
+synonym    | string  | For the category record, the value from input's `categoryName` field. For synonyms, the value from the synonym's `name` field.
+language   | string  | From the input's language field.
+isNegated  | boolean | `true` for synonyms from the input object's `excludeSynonyms` array, `false` otherwise.
+isExact    | boolean | For the category record, the value from the category `isExactMatch` field. For a synonym, the value of the synonym's `isExactMatch` field.
+tokenCount | integer | The number of tokens in the synonym field (calculated via Elasticsearch).
+categoryDisplay | string | The value of the category's categoryDisplay field.  **ONLY PRESENT FOR THE CATEGORY RECORD.**
+
+
 
 ## ElasticBestbetsLoader
