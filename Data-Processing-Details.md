@@ -86,3 +86,6 @@ categoryDisplay | string | The value of the category's categoryDisplay field.  *
 
 
 ## ElasticBestbetsLoader
+
+The entire collection of records returned from the transformation step are passed to `ElasticBestbetsLoader::loadRecord` to be stored in Elasticsearch.
+
