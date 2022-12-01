@@ -87,5 +87,13 @@ categoryDisplay | string | The value of the category's categoryDisplay field.  *
 
 ## ElasticBestbetsLoader
 
-The entire collection of records returned from the transformation step are passed to `ElasticBestbetsLoader::loadRecord` to be stored in Elasticsearch.
+The entire collection of records returned from the transformation step are passed to `ElasticBestbetsLoader::loadRecord` to be loaded into Elasticsearch.
 
+The collection's category display record is stored in Elasticsearch as a `categorydisplay` document. For this document, a subset of the fields are stored, with these names
+
+source field | name in Elasticsearch
+---|---
+contentID | contentid
+category | name
+weight | weight
+categoryDisplay | content
