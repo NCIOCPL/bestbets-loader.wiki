@@ -68,7 +68,7 @@ The `transform` method returns an array of objects, in this order:
 1. One "synonym" record for each item in the input object's `includeSynonyms` array.
 1. One "synonym" record for each item in the input object's `excludeSynonyms` array.
 
-All records in the array have almost the same structure. The category record has an additional `categoryDisplay` field.
+All records in the array have _**almost**_ the same structure. The category record has an additional `categoryDisplay` field.
 
 field name | type | Notes
 :--|---|:--
@@ -89,7 +89,7 @@ categoryDisplay | string | The value of the category's categoryDisplay field.  *
 
 The entire collection of records returned from the transformation step are passed to `ElasticBestbetsLoader::loadRecord` to be loaded into Elasticsearch.
 
-The collection's category display record is stored in Elasticsearch as a `categorydisplay` document. For this document, a subset of the fields are stored, with these names
+The collection's category display record is stored in Elasticsearch as a `categorydisplay` document. For this document, a subset of the fields are stored, with these names:
 
 source field | name in Elasticsearch
 ---|---
@@ -97,3 +97,15 @@ contentID | contentid
 category | name
 weight | weight
 categoryDisplay | content
+
+The collection's remaining records (the synonyms) are stored as `synonyms` documents. (**Note:** The document type is indeed plural.) For this document type, fields are stored with these names:
+
+source field | name in Elasticsearch
+---|---
+category | category
+contentID | contentid
+synonym | synonym
+language | language
+isNegated | is_negated
+isExact | is_exact
+tokenCount | tokencount
