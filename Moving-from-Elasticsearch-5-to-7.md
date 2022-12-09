@@ -89,3 +89,21 @@ Specifically:
     }
 ```
 </details>
+
+```mermaid
+classDiagram
+
+class BestBetsRecord {
+    category
+    name
+    contentid
+    synonym
+    language
+    is_negated
+    is_exact
+    tokencount
+    weight
+    content
+}
+
+```
