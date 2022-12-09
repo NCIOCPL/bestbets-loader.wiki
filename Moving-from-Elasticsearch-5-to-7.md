@@ -60,6 +60,9 @@ Specifically:
           "contentid": {
             "type": "keyword"
           },
+          "record_type": {
+            "type": "keyword"
+          },
           "is_exact": {
             "type": "boolean"
           },
@@ -97,6 +100,7 @@ class BestBetsRecord {
     category
     name
     contentid
+    record_type
     synonym
     language
     is_negated
