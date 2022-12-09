@@ -43,7 +43,7 @@ Specifically:
 * The `name` and `category` fields maintain their current, separate definitions.
 * Only the fields used by the specific record type are stored.
 
-<details><summary>Proposed mapping file</summary>
+<details><summary>Proposed mapping file (click me)</summary>
 
 ```json
     {
