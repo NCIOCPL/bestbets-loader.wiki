@@ -1,7 +1,9 @@
 
 Details of the documents the loader stores in Elasticsearch
 
-## Document type: synonyms<br>
+<details><summary>Document type details</summary>
+
+## synonyms<br>
 **index:** `bestbets_v1_<datestamp>`
 
 Fields:
@@ -15,7 +17,7 @@ language | keyword | The synonym's language
 synonym | text | 
 tokencount | integer | 
 
-## Document type: categorydisplay<br>
+## categorydisplay<br>
 **index:** `bestbets_v1_<datestamp>`
 
 Fields:
@@ -26,4 +28,4 @@ name | text |
 weight | integer | 
 content | text | 
 
-
+</details>
