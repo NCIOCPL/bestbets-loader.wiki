@@ -18,7 +18,7 @@ class categorydisplay {
     content
 }
 
-class synonym {
+class synonyms {
     category
     contentid
     synonym
@@ -33,3 +33,12 @@ class synonym {
 * The `contentid` fields in both types are from the same source.
 * Although the `categorydisplay` type's `name` field and the `synonym` type's `category` field are from the same source, they are not stored identically. `name` is not indexed and `category` uses the `nostem` analyzer.
 
+## Proposal
+
+In Elasticsearch, define the index to use the union of the existing fields, with the addition of a new `record_type` field to designate which type of record is being stored.
+
+Specifically:
+
+* The `record_type` field may have a value of either `categoryDisplay` or `synonym`.
+* The `name` and `category` fields maintain their current, separate definitions.
+* Only the fields used by the specific record type are stored.
