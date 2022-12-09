@@ -1,0 +1,6 @@
+## Background
+
+In versions 5.x and earlier, Elasticsearch allowed a single index to include multiple document types. Best Bets uses this capability to separate `synonym` and `category` documents. Although there is some overlap, each document type only contains the values used by the front end.  (The [Document structure](Document-structure) and [Data Processing Details](Data-Processing-Details) pages contain details of how Best Bets XML documents are mapped into Elasticsearch documents.)
+
+In versions 6.x and later, Elasticsearch removes the separate document types. We therefore need to update the loader and change the way data is stored. (Regardless of approach, the Best Bets API will also need to be updated.)
+
