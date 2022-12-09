@@ -112,11 +112,25 @@ class BestBetsRecord {
 
 ```
 
-In the [API](https://github.com/NCIOCPL/r4r-api), this leads to class structure similar to:
+In the [API](https://github.com/NCIOCPL/r4r-api), this leads to class structure similar to this:
 
 ```mermaid
 
 classDiagram
+BestBetsRecord <|-- BestBetsMatch
+BestBetsRecord <|-- BestBetsCategoryDisplay
+
+class BestBetsRecord {
+    string ContentID
+    BestBetsRecordType RecordType
+}
+
+class BestBetsRecordType {
+    Synonym
+    Category
+}
 
 ```
 
+* Record type of `synonym` is class `BestBetsMatch`.
+* Record type of `categorydisplay` is class `BestBetsCategoryDisplay`.
