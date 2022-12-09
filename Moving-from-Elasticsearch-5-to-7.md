@@ -4,3 +4,29 @@ In versions 5.x and earlier, Elasticsearch allowed a single index to include mul
 
 In versions 6.x and later, Elasticsearch removes the separate document types. We therefore need to update the loader and change the way data is stored. (Regardless of approach, the Best Bets API will also need to be updated.)
 
+## As-is
+
+Under Elasticsearch 5.x, records are stored as one of two distinct document types:
+
+```mermaid
+classDiagram
+
+class categorydisplay {
+    contentid
+    name
+    weight
+    content
+}
+
+class synonym {
+    category
+    contentid
+    synonym
+    language
+    is_negated
+    is_exact
+    tokencount
+}
+
+
+```
