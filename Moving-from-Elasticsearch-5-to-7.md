@@ -130,6 +130,23 @@ class BestBetsRecordType {
     Category
 }
 
+class BestBetsMatch {
+    string Category
+    string Synonym
+    string Language
+    bool IsNegated
+    bool IsExact
+    int TokenCount
+}
+
+class BestBetsCategoryDisplay {
+    string Name
+    string ID
+    string HTML
+    int Weight
+}
+
+
 ```
 
 * Record type of `synonym` is class `BestBetsMatch`.
