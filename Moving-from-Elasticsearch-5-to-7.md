@@ -112,7 +112,7 @@ class BestBetsRecord {
 
 ```
 
-In the [API](https://github.com/NCIOCPL/r4r-api), this leads to class structure similar to this:
+In the [API](https://github.com/NCIOCPL/r4r-api), this leads to a class structure similar to this:
 
 ```mermaid
 
