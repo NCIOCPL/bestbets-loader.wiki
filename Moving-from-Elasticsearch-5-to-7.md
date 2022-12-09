@@ -45,7 +45,7 @@ Specifically:
 
 <details><summary>Proposed mapping file</summary>
 
-    ```json
+```json
     {
       "mappings": {
         "properties": {
@@ -87,5 +87,5 @@ Specifically:
         }
       }
     }
-    ```
+```
 </details>
