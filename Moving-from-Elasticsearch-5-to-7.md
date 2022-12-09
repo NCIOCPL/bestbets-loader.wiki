@@ -33,7 +33,7 @@ class synonyms {
 * The `contentid` fields in both types are from the same source.
 * Although the `categorydisplay` type's `name` field and the `synonym` type's `category` field are from the same source, they are not stored identically. `name` is not indexed and `category` uses the `nostem` analyzer.
 
-## Proposal
+## Proposed Change
 
 In Elasticsearch, define the index to use the union of the existing fields, with the addition of a new `record_type` field to designate which type of record is being stored.
 
