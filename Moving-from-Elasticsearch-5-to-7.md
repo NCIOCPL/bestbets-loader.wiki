@@ -42,3 +42,50 @@ Specifically:
 * The `record_type` field may have a value of either `categoryDisplay` or `synonym`.
 * The `name` and `category` fields maintain their current, separate definitions.
 * Only the fields used by the specific record type are stored.
+
+<details><summary>Proposed mapping file</summary>
+
+    ```json
+    {
+      "mappings": {
+        "properties": {
+          "category": {
+            "type": "text",
+            "analyzer": "nostem"
+          },
+          "name": {
+            "type": "text",
+            "index": "false"
+          },
+          "contentid": {
+            "type": "keyword"
+          },
+          "is_exact": {
+            "type": "boolean"
+          },
+          "is_negated": {
+            "type": "boolean"
+          },
+          "language": {
+            "type": "keyword"
+          },
+          "synonym": {
+            "type": "text",
+            "analyzer": "nostem"
+          },
+          "tokencount": {
+            "type": "integer"
+          },
+          "weight": {
+            "type": "integer",
+            "index": "false"
+          },
+          "content": {
+            "type": "text",
+            "index": "false"
+          }
+        }
+      }
+    }
+    ```
+</details>
