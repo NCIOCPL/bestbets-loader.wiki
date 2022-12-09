@@ -28,5 +28,8 @@ class synonym {
     tokencount
 }
 
-
 ```
+
+* The `contentid` fields in both types are from the same source.
+* Although the `categorydisplay` type's `name` field and the `synonym` type's `category` field are from the same source, they are not stored identically. `name` is not indexed and `category` uses the `nostem` analyzer.
+
