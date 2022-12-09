@@ -109,3 +109,8 @@ language | language
 isNegated | is_negated
 isExact | is_exact
 tokenCount | tokencount
+
+**Shared field values**
+* The `contentid` fields in both types are from the same source and are stored identically.
+* Although the `categorydisplay` type's `name` field and the `synonym` type's `category` field are from the same source, they are not stored identically. `name` is not indexed and `category` uses the `nostem` analyzer.
+
