@@ -43,6 +43,8 @@ Specifically:
 * The `name` and `category` fields maintain their current, separate definitions.
 * Only the fields used by the specific record type are stored.
 
+**Note:** Need to review how Elasticsearch document IDs are set. A "Get By ID" operation shouldn't need to do a search.
+
 <details><summary>Proposed mapping file (click me)</summary>
 
 ```json
