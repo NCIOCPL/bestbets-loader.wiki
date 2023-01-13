@@ -31,7 +31,7 @@ class synonyms {
 ```
 
 * The `contentid` fields in both types are from the same source.
-* Although the `categorydisplay` type's `name` field and the `synonym` type's `category` field are from the same source, they are not stored identically. `name` is not indexed and `category` uses the `nostem` analyzer.
+* Although the `categorydisplay` type's `name` field and the `synonyms` type's `category` field are from the same source, they are not stored identically. `name` is not indexed and `category` uses the `nostem` analyzer.
 
 ## Proposed Change
 
@@ -42,8 +42,8 @@ Specifically:
 * The `record_type` field may have a value of either `categoryDisplay` or `synonym`.
 * The `name` and `category` fields maintain their current, separate definitions.
 * Only the fields used by the specific record type are stored.
-
-**Note:** Need to review how Elasticsearch document IDs are set. A "Get By ID" operation shouldn't need to do a search.
+* For `categoryDisplay` documents, the Elasticsearch document ID continues to mirror the document's content ID.
+* For `synonyms` documents, the Elasticsearch document ID continues to be the parent document's content ID combined with the document's sequential position in the list of synonyms.
 
 <details><summary>Proposed mapping file (click me)</summary>
 
