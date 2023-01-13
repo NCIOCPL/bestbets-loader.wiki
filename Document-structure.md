@@ -4,6 +4,8 @@ Details of the documents the loader stores in Elasticsearch
 ## Document type: synonyms<br>
 **index:** `bestbets_v1_<datestamp>`
 
+The unique ID in Elasticsearch is the parent document's CategoryId ID combined with the individual synonym's location in the list of synonyms (e.g. `36268_3`).
+
 Fields:
 name | type | notes
 ---|---|---
@@ -17,6 +19,8 @@ tokencount | integer |
 
 ## Document type: categorydisplay<br>
 **index:** `bestbets_v1_<datestamp>`
+
+The unique ID in Elasticsearch is the parent document's CategoryId ID (e.g. `36268`).
 
 Fields:
 name | type | notes
