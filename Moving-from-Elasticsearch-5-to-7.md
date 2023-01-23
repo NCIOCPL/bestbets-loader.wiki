@@ -153,3 +153,9 @@ class BestBetsCategoryDisplay {
 
 * Record type of `synonym` is class `BestBetsMatch`.
 * Record type of `categorydisplay` is class `BestBetsCategoryDisplay`.
+
+
+Queries are modified as follows:
+* The document type is removed from the query path.
+* Queries documents add a `must` criterion for `{"term": {"record_type": <value> }}` where `<value>` is the specific value type being queried.
+
