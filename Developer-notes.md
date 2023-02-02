@@ -4,6 +4,7 @@
 $ curl http://localhost:9200/bestbets_v1/_analyze -H 'Content-Type: application/json'  \
       --data '{ "analyzer": "nostem", "text": "Lo que usted necesita saber sobre™ el cáncer" }'
 ```
+(Add `?pretty=true` to the URL to make it easier to read.)
 
 This requires you to first load data via `integration-tests/bin/load-integration-data.sh` in order to create the index and set up the analysis rules.
 
