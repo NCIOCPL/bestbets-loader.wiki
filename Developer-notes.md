@@ -1,0 +1,42 @@
+# Use `curl` against Elasticsearch's `/_analyze` endpoint
+
+```
+$ curl http://localhost:9200/bestbets_v1/_analyze -H 'Content-Type: application/json'  \
+      --data '{ "analyzer": "nostem", "text": "Lo que usted necesita saber sobre™ el cáncer" }'
+```
+
+This requires you to first load data via `integration-tests/bin/load-integration-data.sh`
+
+# Updating large JSON blobs:
+
+When comparing old and new files, the metadata for the elements in the `hits` array
+is irrelevant. We can leverage karate to extract data from the 
+
+e.g. to update `smoketest-synonyms-blob.json` for `smoketest.feature`
+
+1. Load integration data into Elasticsearch
+1. Retrieve the potential new data:
+```
+curl http://localhost:9200/bestbets_v1/_search?pretty -H 'Content-Type: application/json'
+        --data '{"query":{"term": { "record_type": "synonyms" } }, "size": 9000}' > features/smoketest-synonyms-blob-new.json
+```
+1. Create a `helper.feature` file:
+```gherkin
+Feature: I want to leverage karate to do some stuff.
+
+  Scenario: I want to extract some arrays from JSON blobs and sort them.
+
+    * def blob1 = read('smoketest-synonyms-blob.json')
+    * def sorted = karate.sort(blob1.hits.hits, x => x._id)
+    * def oldstuff = get sorted[*]._source
+    * karate.write(oldstuff, 'old.json')
+
+    * def blob2 = read('smoketest-synonyms-blob-new.json')
+    * def sorted2 = karate.sort(blob2.hits.hits, x => x._id)
+    * def newstuff = get sorted2[*]._source
+    * karate.write(newstuff, 'new.json')
+```
+
+
+
+
