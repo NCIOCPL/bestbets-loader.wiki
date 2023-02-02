@@ -1,16 +1,15 @@
-# Use `curl` against Elasticsearch's `/_analyze` endpoint
+## Use `curl` against Elasticsearch's `/_analyze` endpoint
 
 ```
 $ curl http://localhost:9200/bestbets_v1/_analyze -H 'Content-Type: application/json'  \
       --data '{ "analyzer": "nostem", "text": "Lo que usted necesita saber sobre™ el cáncer" }'
 ```
 
-This requires you to first load data via `integration-tests/bin/load-integration-data.sh`
+This requires you to first load data via `integration-tests/bin/load-integration-data.sh` in order to create the index and set up the analysis rules.
 
-# Updating large JSON blobs:
+## Updating large JSON blobs:
 
-When comparing old and new files, the metadata for the elements in the `hits` array
-is irrelevant. We can leverage karate to extract data from the 
+When comparing old and new files, the metadata for the elements in the `hits` array is irrelevant. We can leverage karate to extract data from new and saved responses in order to make it easier to compare them. 
 
 e.g. to update `smoketest-synonyms-blob.json` for `smoketest.feature`
 
