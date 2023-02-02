@@ -15,12 +15,12 @@ is irrelevant. We can leverage karate to extract data from the
 e.g. to update `smoketest-synonyms-blob.json` for `smoketest.feature`
 
 1. Load integration data into Elasticsearch
-1. Retrieve the potential new data:
+2. Retrieve the potential new data:
 ```
 curl http://localhost:9200/bestbets_v1/_search?pretty -H 'Content-Type: application/json'
         --data '{"query":{"term": { "record_type": "synonyms" } }, "size": 9000}' > features/smoketest-synonyms-blob-new.json
 ```
-1. Create a `helper.feature` file:
+3. Create a `helper.feature` file:
 ```gherkin
 Feature: I want to leverage karate to do some stuff.
 
@@ -36,7 +36,7 @@ Feature: I want to leverage karate to do some stuff.
     * def newstuff = get sorted2[*]._source
     * karate.write(newstuff, 'new.json')
 ```
+4. Run `bin/karate features/helper.feature`  This will generate an `old.json` and a `new.json` (they'll be in the `target` directory) with both files sorted by the original `_id` element and the (irrelevant) metadata stripped away.
+5. Compare with your favorite diffing tool. If the files are a match, the contents of `smoketest-synonyms-blob-new.json` may be used to replace `smoketest-synonyms-blob.json`.
 
-
-
-
+Similar steps should be usable for other data files.
